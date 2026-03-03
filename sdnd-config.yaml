@@ -1,31 +1,60 @@
+# =============================================================================
 # SDND Project Configuration
+# =============================================================================
 # プロジェクト固有の設定値を定義する。
-# ツールやエージェントがこのファイルを参照して動作する。
+# エージェント・ツール・ポリシーがこのファイルを参照して動作する。
+# =============================================================================
 
 # --- プロジェクト基本情報 ---
-project_name: "{プロジェクト名}"
-genre: "{ジャンル}"        # fantasy / mystery / sci-fi / horror / literary etc.
-
-# --- エピソード設定 ---
-episode:
-  arc: 1                   # 現在のアーク番号
-  word_count_min: 4000     # 最小文字数
-  word_count_max: 6000     # 最大文字数
-
-# --- Canon 設定 ---
-canon:
-  active_window: 5         # active/ に保持するエントリ数
+project:
+  name: "My SDND Project"       # プロジェクト名（リポジトリ名と合わせることを推奨）
+  genre: "fantasy"              # fantasy / mystery / sci-fi / romance / historical
+  language: "ja"                # ja / en
 
 # --- パス設定 ---
 # ツールやスクリプトが参照するディレクトリ・ファイルパス。
 # プロジェクトルートからの相対パスで指定する。
 paths:
-  story: story                          # エピソード本文のルート
-  specs_core: specs/core                # TIER 1 スペック
-  specs_reference: specs/reference      # TIER 3 スペック
-  canon_active: canon/active            # active Canon エントリ
-  canon_archive: canon/archive          # archive Canon エントリ
-  canon_quick_ref: canon/quick_ref.md   # Canon Quick Reference
-  qa_reports: qa/reports                # QA レポート出力先
-  open_loops: meta/open_loops.md        # オープンループ管理
-  perf_log: meta/perf_log.csv          # パフォーマンスログ
+  specs_core: "specs/core/"                 # TIER 1 スペック（不変ルール・キャラ状態）
+  specs_reference: "specs/reference/"       # TIER 3 スペック（世界設定・システム・キャラ詳細）
+  story: "story/"                           # エピソード本文のルート
+  qa_reports: "qa/reports/"                 # QA レポート出力先
+  canon_quick_ref: "canon/quick_ref.md"     # Canon Quick Reference
+  canon_active: "canon/active/"             # active Canon エントリ
+  canon_archive: "canon/archive/"           # archive Canon エントリ
+  open_loops: "meta/open_loops.md"          # オープンループ管理
+  perf_log: "meta/perf_log.csv"             # パフォーマンスログ
+
+# --- コンテキスト設定 ---
+# LLM のモデルとコンテキストウィンドウに関する設定。
+context:
+  model: "claude-sonnet-4-5"    # 使用するモデル
+  context_window: 200000        # コンテキストウィンドウ（トークン）
+  writer_output_budget: 8000    # Writer 出力の目安トークン数
+  recent_episodes: 3            # Writer に渡す直近エピソード数
+
+# --- Canon 設定 ---
+# Canon（確定事実）の管理に関する設定。
+canon:
+  active_window: 5              # active/ に保持するエピソード数（超過分は archive へ移動）
+  archive_batch: 10             # アーカイブのバッチサイズ（まとめて移動する単位）
+
+# --- QA 設定 ---
+# 品質検査（QA）に関する設定。
+qa:
+  max_iterations: 3             # QA 修正の最大イテレーション数（PASS するまで繰り返す上限）
+  severity_levels:              # severity 分類（上から重い順）
+    - blocker                   #   FAIL 確定。即座に修正が必要
+    - major                     #   FAIL 確定。リリース前に修正が必要
+    - minor                     #   PASS 可能だが修正推奨
+    - warning                   #   記録のみ。将来の参考情報
+
+# --- Git 設定 ---
+# ブランチ命名とマージ戦略。
+git:
+  branch_prefix:                # ブランチ名のプレフィックス
+    episode: "episode/"         #   例: episode/ep-001
+    spec: "spec/"               #   例: spec/add-magic-system
+    canon: "canon/"             #   例: canon/ep-001
+    fix: "fix/"                 #   例: fix/qa-minor-001
+  merge_strategy: "--no-ff"     # マージ戦略（--no-ff でマージコミットを常に作成）

@@ -148,7 +148,7 @@ open_loops.md の構造:
 ### Phase B（EP 100 超で推奨）
 
 - QA の 3パス分割実行
-- INV チェックの自動化スクリプト（tools/check_invariants.sh）
+- INV チェックの自動化スクリプト（※ 要自作。例: `tools/check_invariants.sh`）
   - リソース計算の数値整合性を自動検証
   - キャラ位置の連続性チェック
 - Canon エントリのフォーマット自動検証

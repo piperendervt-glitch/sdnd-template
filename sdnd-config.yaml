@@ -1,0 +1,31 @@
+# SDND Project Configuration
+# プロジェクト固有の設定値を定義する。
+# ツールやエージェントがこのファイルを参照して動作する。
+
+# --- プロジェクト基本情報 ---
+project_name: "{プロジェクト名}"
+genre: "{ジャンル}"        # fantasy / mystery / sci-fi / horror / literary etc.
+
+# --- エピソード設定 ---
+episode:
+  arc: 1                   # 現在のアーク番号
+  word_count_min: 4000     # 最小文字数
+  word_count_max: 6000     # 最大文字数
+
+# --- Canon 設定 ---
+canon:
+  active_window: 5         # active/ に保持するエントリ数
+
+# --- パス設定 ---
+# ツールやスクリプトが参照するディレクトリ・ファイルパス。
+# プロジェクトルートからの相対パスで指定する。
+paths:
+  story: story                          # エピソード本文のルート
+  specs_core: specs/core                # TIER 1 スペック
+  specs_reference: specs/reference      # TIER 3 スペック
+  canon_active: canon/active            # active Canon エントリ
+  canon_archive: canon/archive          # archive Canon エントリ
+  canon_quick_ref: canon/quick_ref.md   # Canon Quick Reference
+  qa_reports: qa/reports                # QA レポート出力先
+  open_loops: meta/open_loops.md        # オープンループ管理
+  perf_log: meta/perf_log.csv          # パフォーマンスログ

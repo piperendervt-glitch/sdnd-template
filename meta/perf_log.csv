@@ -1,1 +1,1 @@
-timestamp,episode,phase,duration_sec,tokens_in,tokens_out,notes
+timestamp,task_id,phase,ep_number,elapsed_sec,branch,commit,story_chars,specs_chars,canon_chars,qa_lines,open_loops,active_canon,note
